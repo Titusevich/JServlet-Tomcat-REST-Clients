@@ -1,0 +1,138 @@
+
+REST API Client
+---------------------
+
+Postman для тесту REST API
+https://www.postman.com/
+
+Для здійснення кожного запиту, натискаємо Send .
+Якщо REST-запит має тіло, необхідно налаштування
+в Postman: Body > raw > JSON.
+
+
+(1) Отримання даних
+
+GET
+http://localhost:8080/Your-Project-Name-1.0-SNAPSHOT/api/v1/clients
+
+Даних, поки, немає.
+
+
+(2) Створення даних
+
+POST
+http://localhost:8080/Your-Project-Name-1.0-SNAPSHOT/api/v1/clients
+
+Виконуємо окремі запити
+
+{
+    "firstName": "Natalia",
+    "lastName": "Fasolia",
+    "nickInstagram": "natali4ka",
+    "location": "Vinnitsa",
+    "departmentNovaPoshta": "23",
+    "phone": "0680030228",
+    "orders": "Blouse Vokzal 6816(40)"
+}
+
+{
+    "firstName": "Tatiana",
+    "lastName": "Ursulian",
+    "nickInstagram": "tatianaursul",
+    "location": "Verhni Petrivtsi, Chernivtsi region",
+    "departmentNovaPoshta": "1",
+    "phone": "0960677228",
+    "orders": "Jacket Serianno 4326 (s)"
+}
+
+{
+    "firstName": "Kravchuk",
+    "lastName": "Oksana",
+    "nickInstagram": "oksana_kravch",
+    "location": "Lypyny, Volyn region",
+    "departmentNovaPoshta": "1",
+    "phone": "0509781228",
+    "orders": "Blouse Vokzal 2017 (1)"
+}
+
+{
+    "firstName": "Viktoria",
+    "lastName": "Kolyhan",
+    "nickInstagram": "viktoriakolykhan",
+    "location": "Popylni, Zhytomir region",
+    "departmentNovaPoshta": "2",
+    "phone": "0674100228",
+    "orders": "Blouse Aras 8948 (42)"
+}
+
+{
+    "firstName": "Tatiana",
+    "lastName": "Kasrashvili",
+    "nickInstagram": "kasrashvili",
+    "location": "Sahnovshina, Kharkiv region",
+    "departmentNovaPoshta": "23",
+    "phone": "0964018228",
+    "orders": "Dress Vokzal 068 (38)"
+}
+
+
+Перевіремо через MySQL Workbench.
+
+
+(3) Отримання всіх даних
+
+GET
+http://localhost:8080/Your-Project-Name-1.0-SNAPSHOT/api/v1/clients
+
+
+(4) Отримання даних за id
+
+За існуючим id
+GET
+http://localhost:8080/Your-Project-Name-1.0-SNAPSHOT/api/v1/clients/4
+
+За НЕ існуючим id
+GET
+http://localhost:8080/Your-Project-Name-1.0-SNAPSHOT/api/v1/clients/9
+
+
+(5) Оновлення даних за id
+
+PUT
+http://localhost:8080/Your-Project-Name-1.0-SNAPSHOT/api/v1/clients/1
+
+{
+    "firstName": "Natalia",
+    "lastName": "Fasolia",
+    "nickInstagram": "natalishe444ka",
+    "location": "Vinnitsa",
+    "departmentNovaPoshta": "23",
+    "phone": "0680030729",
+    "orders": "Blouse Momento 4728 (44)"
+}
+
+PUT
+http://localhost:8080/Your-Project-Name-1.0-SNAPSHOT/api/v1/clients/2
+
+{
+    "firstName": "Tatiana",
+    "lastName": "Ursulian",
+    "nickInstagram": "tatianaursul",
+    "location": "Verhni Petrivtsi, Chernivtsi region",
+    "departmentNovaPoshta": "1",
+    "phone": "0960677228",
+    "orders": "Jacket Felicita 7264 (46/48)"
+}
+
+Перевіремо через MySQL Workbench та REST-запит за відповідним id.
+Можемо також спробувати оновлення за НЕ існуючим id.
+
+
+(6) Видалення даних за id
+
+DELETE
+http://localhost:8080/Your-Project-Name-1.0-SNAPSHOT/api/v1/clients/4
+
+Перевіремо через MySQL Workbench та REST-запит отримання всіх даних.
+Можемо також спробувати видалення за НЕ існуючим id.
+

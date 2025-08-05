@@ -1,0 +1,205 @@
+@startuml
+class org.example.app.dto.client.ClientDtoGetListResponse {
+- int statusCode
+- boolean success
+- String message
+- List<Client> clientList
++ {static} String SUCCESS_MESSAGE
++ {static} String FAILURE_MESSAGE
++ {static} ClientDtoGetListResponse of(boolean,List<Client>)
++ boolean success()
++ String message()
++ List<Client> clientList()
++ int statusCode()
+}
+
+
+class org.example.app.dto.client.ClientDtoGetByIdResponse {
+- int statusCode
+- boolean success
+- String message
+- Client client
++ {static} String SUCCESS_MESSAGE
++ {static} String FAILURE_MESSAGE
++ {static} ClientDtoGetByIdResponse of(Long,boolean,Client)
++ boolean success()
++ String message()
++ Client client()
++ int statusCode()
+}
+
+
+class org.example.app.dto.client.ClientDtoRequest {
+- Long id
+- String firstName
+- String lastName
+- String nickInstagram
+- String location
+- String departmentNovaPoshta
+- String phone
+- String orders
++ String lastName()
++ String firstName()
++ String phone()
++ String location()
++ String nickInstagram()
++ String departmentNovaPoshta()
++ Long id()
++ String orders()
+}
+
+
+interface org.example.app.repository.client.ClientRepository {
+~ void save(ClientDtoRequest)
+~ Optional<List<Client>> getAll()
+~ Optional<Client> getById(Long)
+~ void update(Long,ClientDtoRequest)
+~ boolean deleteById(Long)
+~ Optional<Client> getLastEntity()
+}
+
+class org.example.app.service.client.ClientServiceImpl {
+- ClientRepository repository
++ Client create(ClientDtoRequest)
++ List<Client> getAll()
++ Client getById(Long)
++ Client update(Long,ClientDtoRequest)
++ boolean deleteById(Long)
+}
+
+
+class org.example.app.config.HibernateUtil {
+- {static} Logger LOGGER
+- {static} SessionFactory sessionFactory
++ {static} SessionFactory getSessionFactory()
+- {static} Configuration getConfiguration()
+}
+
+
+class org.example.app.dto.client.ClientDtoUpdateResponse {
+- int statusCode
+- boolean success
+- String message
+- Client client
++ {static} String SUCCESS_MESSAGE
++ {static} String FAILURE_MESSAGE
++ {static} ClientDtoUpdateResponse of(Long,boolean,Client)
++ boolean success()
++ String message()
++ Client client()
++ int statusCode()
+}
+
+
+interface org.example.app.repository.BaseRepository {
+~ void save(S)
+~ Optional<List<T>> getAll()
+~ Optional<T> getById(Long)
+~ void update(Long,S)
+~ boolean deleteById(Long)
+}
+
+class org.example.app.dto.client.ClientDtoCreateResponse {
+- int statusCode
+- boolean success
+- String message
+- Client client
++ {static} String SUCCESS_MESSAGE
++ {static} String FAILURE_MESSAGE
++ {static} ClientDtoCreateResponse of(boolean,Client)
++ boolean success()
++ String message()
++ Client client()
++ int statusCode()
+}
+
+
+class org.example.app.dto.client.ClientDtoDeleteResponse {
+- int statusCode
+- boolean success
+- String message
++ {static} String SUCCESS_MESSAGE
++ {static} String FAILURE_MESSAGE
++ {static} ClientDtoDeleteResponse of(Long,boolean)
++ boolean success()
++ String message()
++ int statusCode()
+}
+
+
+interface org.example.app.service.client.ClientService {
+~ Client create(ClientDtoRequest)
+~ List<Client> getAll()
+~ Client getById(Long)
+~ Client update(Long,ClientDtoRequest)
+~ boolean deleteById(Long)
+}
+
+class org.example.app.entity.Client {
+- Long id
+- String firstName
+- String lastName
+- String nickInstagram
+- String location
+- String departmentNovaPoshta
+- String phone
+- String orders
++ Long getId()
++ void setId(Long)
++ String getFirstName()
++ void setFirstName(String)
++ String getLastName()
++ void setLastName(String)
++ String getNickInstagram()
++ void setNickInstagram(String)
++ String getLocation()
++ void setLocation(String)
++ String getDepartmentNovaPoshta()
++ void setDepartmentNovaPoshta(String)
++ String getPhone()
++ void setPhone(String)
++ String getOrders()
++ void setOrders(String)
++ boolean equals(Object)
++ int hashCode()
++ String toString()
+}
+
+
+class org.example.app.repository.client.ClientRepositoryImpl {
++ void save(ClientDtoRequest)
++ Optional<List<Client>> getAll()
++ Optional<Client> getById(Long)
++ void update(Long,ClientDtoRequest)
++ boolean deleteById(Long)
++ Optional<Client> getLastEntity()
+}
+
+interface org.example.app.service.BaseService {
+~ T create(S)
+~ List<T> getAll()
+~ T getById(Long)
+~ T update(Long,S)
+~ boolean deleteById(Long)
+}
+
+class org.example.app.controller.ClientController {
+- ClientService service
+- ObjectMapper objectMapper
+- {static} String CONTENT_TYPE
++ void init(ServletConfig)
+# void doPost(HttpServletRequest,HttpServletResponse)
+# void doGet(HttpServletRequest,HttpServletResponse)
+# void doPut(HttpServletRequest,HttpServletResponse)
+# void doDelete(HttpServletRequest,HttpServletResponse)
+}
+
+
+
+
+org.example.app.repository.BaseRepository <|-- org.example.app.repository.client.ClientRepository
+org.example.app.service.client.ClientService <|.. org.example.app.service.client.ClientServiceImpl
+org.example.app.service.BaseService <|-- org.example.app.service.client.ClientService
+org.example.app.repository.client.ClientRepository <|.. org.example.app.repository.client.ClientRepositoryImpl
+jakarta.servlet.http.HttpServlet <|-- org.example.app.controller.ClientController
+@enduml
